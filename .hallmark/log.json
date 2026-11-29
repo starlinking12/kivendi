@@ -1,0 +1,27 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "custom",
+  "idea": "A careful operating record for every merchant",
+  "axes": "light/geometric-sans/chromatic-emerald",
+  "nav": "compact top bar",
+  "footer": "none",
+  "hero": "not applicable",
+  "imagery": "none; rules ledger and real design tokens",
+  "photos": [],
+  "entry": "Kivendi foundation and Design System v1",
+  "fingerprint": "app/rules-ledger/token-controls/status-table",
+  "sections": [
+   "business rules",
+   "brand palette",
+   "control primitives",
+   "implementation boundaries"
+  ],
+  "signature": "plain-language business safeguards ledger",
+  "waived": [],
+  "prompt": "Kivendi master brief with exact brand palette and honest Phase 1 foundation",
+  "date": "2026-11-29",
+  "mode": "build"
+ }
+]

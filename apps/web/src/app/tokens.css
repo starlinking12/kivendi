@@ -1,0 +1,85 @@
+:root {
+  --brand-emerald: #10B981;
+  --brand-navy: #081B36;
+  --brand-teal: #06B6D4;
+  --brand-mint: #E6FFFA;
+  --brand-cloud: #F8FAFC;
+
+  --color-paper: oklch(from var(--brand-cloud) l c h);
+  --color-paper-2: oklch(from var(--brand-mint) l c h);
+  --color-paper-3: color-mix(in oklab, var(--brand-mint) 62%, var(--brand-cloud));
+  --color-ink: oklch(from var(--brand-navy) l c h);
+  --color-ink-2: color-mix(in oklab, var(--brand-navy) 80%, var(--brand-cloud));
+  --color-muted: color-mix(in oklab, var(--brand-navy) 64%, var(--brand-cloud));
+  --color-rule: color-mix(in oklab, var(--brand-navy) 16%, transparent);
+  --color-accent: oklch(from var(--brand-emerald) l c h);
+  --color-accent-hover: color-mix(in oklab, var(--brand-emerald) 84%, var(--brand-navy));
+  --color-accent-ink: var(--color-ink);
+  --color-secondary: oklch(from var(--brand-teal) l c h);
+  --color-focus: var(--color-ink);
+  --color-on-dark: oklch(from var(--brand-cloud) l c h);
+  --color-error: oklch(48% 0.19 27);
+  --color-error-surface: oklch(96% 0.025 27);
+  --color-success: oklch(45% 0.13 155);
+  --color-warning: oklch(45% 0.12 65);
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.266rem;
+  --text-2xl: 1.424rem;
+  --text-3xl: 1.602rem;
+  --text-display-s: 1.602rem;
+  --text-display: 2.027rem;
+  --text-section: 1.424rem;
+  --text-title: 1.125rem;
+  --text-lead: 1.125rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --container: 1200px;
+  --gutter: 40px;
+  --gap-columns: 24px;
+  --section-gap-s: 64px;
+  --section-gap: 64px;
+  --section-gap-l: 96px;
+  --control-height: 40px;
+  --hit-target: 44px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.025em;
+}

@@ -1,0 +1,21 @@
+{
+  "scanned": "2026-11-29",
+  "findings": {
+    "fonts": "No existing project font; Manrope selected and self-hosted through next/font",
+    "palette": "Exact owner-supplied Kivendi palette in the master brief",
+    "motion": "No existing project; state-only motion with reduced-motion fallback",
+    "spacing": "New four-point-derived token scale",
+    "framework": "New Next.js App Router workspace"
+  },
+  "preserve": [
+    "Kivendi product name",
+    "Exact five-color palette",
+    "Premium, minimal, utilitarian direction"
+  ],
+  "introduce": [
+    "Design tokens",
+    "Reusable app controls",
+    "Business-rules ledger",
+    "Explicit implementation boundaries"
+  ]
+}
