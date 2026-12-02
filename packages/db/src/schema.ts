@@ -29,7 +29,9 @@ export const users = pgTable(
   {
     id: uuid("id").primaryKey().defaultRandom(),
     email: text("email").notNull(),
-    displayName: text("display_name").notNull(),
+    name: text("display_name").notNull(),
+    emailVerified: boolean("email_verified").default(false).notNull(),
+    image: text("image"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),

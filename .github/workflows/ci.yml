@@ -26,11 +26,43 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Start test database and apply migrations
+        shell: bash
+        run: |
+          set -e
+          postgres_password=$(openssl rand -hex 24)
+          app_password=$(openssl rand -hex 24)
+          migrator_password=$(openssl rand -hex 24)
+          auth_secret=$(openssl rand -base64 36)
+          cat > .env.ci <<EOF
+          POSTGRES_PASSWORD=$postgres_password
+          KIVENDI_APP_PASSWORD=$app_password
+          KIVENDI_MIGRATOR_PASSWORD=$migrator_password
+          KIVENDI_DB_PORT=5433
+          DATABASE_URL=postgresql://kivendi_app:$app_password@localhost:5433/kivendi
+          MIGRATION_DATABASE_URL=postgresql://kivendi_migrator:$migrator_password@localhost:5433/kivendi
+          BETTER_AUTH_SECRET=$auth_secret
+          BETTER_AUTH_URL=http://localhost:3100
+          AI_PROVIDER=none
+          AI_API_KEY=
+          EOF
+          docker compose --env-file .env.ci up -d --wait postgres
+          set -a
+          . ./.env.ci
+          set +a
+          pnpm --filter @kivendi/db migrate
+          {
+            echo "DATABASE_URL=$DATABASE_URL"
+            echo "MIGRATION_DATABASE_URL=$MIGRATION_DATABASE_URL"
+            echo "BETTER_AUTH_SECRET=$BETTER_AUTH_SECRET"
+            echo "BETTER_AUTH_URL=$BETTER_AUTH_URL"
+          } >> "$GITHUB_ENV"
+
       - name: Production dependency audit
         run: pnpm audit --prod --audit-level high
 
-      - name: Unit tests
-        run: pnpm test
+      - name: Unit and integration tests
+        run: NODE_ENV=production pnpm test
 
       - name: Lint
         run: pnpm lint

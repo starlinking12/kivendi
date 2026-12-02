@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Panel } from "@/components/ui/panel";
@@ -24,7 +26,12 @@ export default function FoundationPage() {
       <header className="topbar">
         <div className="container topbar__inner">
           <span className="wordmark">Kivendi</span>
-          <span className="topbar__label">Design System v1</span>
+          <div className="topbar__links">
+            <span className="topbar__label">Design System v1</span>
+            <Link className="topbar__link" href="/login">
+              Sign in
+            </Link>
+          </div>
         </div>
       </header>
 

@@ -4,13 +4,15 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/schema.ts",
+    ".": "./src/index.ts",
     "./schema": "./src/schema.ts",
     "./server": "./src/server.ts"
   },
   "scripts": {
     "build": "tsc --noEmit",
     "generate": "drizzle-kit generate --config drizzle.config.ts",
+    "migrate": "drizzle-kit migrate --config drizzle.migrate.config.ts",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

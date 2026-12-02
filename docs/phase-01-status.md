@@ -1,50 +1,36 @@
 # Phase 1 foundation status
 
-Updated: 2026-11-29
+Updated: 2026-12-01
 
-## Objective
+## Implemented foundation
 
-Establish a small, reproducible application foundation without implying that later product workflows exist.
-
-## Implemented
-
-- Private GitHub repository `starlinking12/kivendi` created through the saved starlinking12 credential.
-- Local pnpm workspace initialized on `main` with the GitHub remote configured.
-- Next.js web app, strict TypeScript and reusable design-system primitives.
-- Exact five-color Kivendi palette and Manrope font tokens.
-- `GET /api/health` liveness response.
-- Lazy server-only PostgreSQL/Drizzle connection with a separate client-safe schema entry point.
-- Runtime environment guidance requiring a non-superuser, non-table-owner `NOBYPASSRLS` application role; no superuser fallback in Drizzle tooling.
-- Initial user/business/membership schema and generated SQL migration.
-- Core bigint-kobo and decimal-quantity functions with 16 unit tests.
-- Root documentation and proposed technical specification.
+- Public GitHub repository `starlinking12/kivendi`, with initial commit pushed and initial CI passing.
+- Next.js/React/TypeScript workspace, exact brand tokens and reusable UI primitives.
+- Liveness endpoint and deterministic bigint-kobo/decimal-quantity core.
+- Better Auth `1.7.29` with UUID PostgreSQL-backed sessions and a shared user model.
+- Browser sign-up, login, protected dashboard and sign-out.
+- Explicit CSRF/origin checks, strict sign-in/sign-up limits, production base URL and secure-cookie requirements.
+- Initial users/businesses/memberships schema plus forward auth/RLS migrations.
+- Runtime `NOBYPASSRLS` role, separate migration role, and PostgreSQL integration tests proving tenant isolation.
+- Reproducible local Docker PostgreSQL setup and CI workflow that provisions the same database/migrations.
 
 ## Verification performed
 
-- Core test file passed: 16 tests.
-- Health route test passed: 1 test.
-- Web ESLint passed.
-- Web and database TypeScript checks passed.
-- Next.js production build passed.
-- Production dependency audit passed with no known vulnerabilities after upgrading Drizzle ORM from the affected `0.44.7` to patched `0.45.2`.
-- Local health endpoint returned HTTP 200 and `{ "status": "ok", "service": "kivendi-web" }` on port 3100.
-- Home page returned HTTP 200 on port 3100.
-- Hallmark rendered UI sweep returned 0 FAIL and 0 WARN at desktop/mobile sizes; one dismissal records that Cloud White is user-supplied.
-- Browser computed styles confirmed Manrope after correcting font-variable scope.
+- 26/26 unit/integration tests passed: 16 core, 4 PostgreSQL isolation, 6 web (1 health + 5 auth).
+- Browser account creation, login, protected redirect and sign-out passed with zero console errors.
+- ESLint, fresh Next type generation, workspace TypeScript checks and Drizzle generation checks passed.
+- Next.js production build completed.
+- Production audit has no high/critical advisories. One documented moderate esbuild development-server advisory remains in `docs/security/dependency-exceptions.md`.
+- Hallmark UI lint reports 0 FAIL and 0 WARN; exact Cloud White is owner-supplied.
 
 ## Not implemented or not verified
 
-- No user registration, login, session or Better Auth integration.
-- No RLS policies, cross-tenant tests or production authorization service.
-- Generated migration has not been applied to a database.
-- No live PostgreSQL connection or backup/restore test.
-- No products, inventory, orders, customers, payments or dashboard business data.
-- No AI provider, conversation extraction or agent execution.
-- No deployment, domain, external monitoring or production security review.
-- No git commit or push has been made for this repository.
+- No production deployment, HTTPS/proxy verification, shared rate-limit storage or multi-instance session test.
+- No email verification, password reset, team invitations or full role permission matrix.
+- No tenant CRUD, product, inventory, order, payment, AI or messaging workflows.
+- No coverage percentage claim; browser smoke is not yet automated in CI.
+- This milestone's changes are local and uncommitted. GitHub CI has not run for them yet.
 
-## Next milestone dependencies and risks
+## Next milestone
 
-Before authentication implementation, approve the stack/auth baseline and complete a Better Auth compatibility/security spike. Before tenant CRUD, define membership permissions, provision separate migration/runtime database roles, and implement/test RLS plus service-level checks. Do not apply the initial migration to production until authentication table ownership is settled.
-
-Acceptance for the next slice should be a reproducible local authentication/tenant proof with session security checks and explicit cross-tenant denial tests, not a visually complete onboarding flow.
+Business foundation: business registration/onboarding and catalogue management, using the authenticated session as the sole source of tenant identity and keeping RLS plus backend authorization tests in every mutation path.

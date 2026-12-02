@@ -73,14 +73,14 @@ Initial domains: identity, tenants, memberships, catalogue, inventory, customers
 | Web/API | Next.js, React, TypeScript | One deployable, strong typing, small infrastructure footprint | React plus a separate NestJS API if API/team complexity outgrows the monolith |
 | Database | Managed PostgreSQL, Neon candidate | Transactions, constraints and RLS; scale-to-zero is useful in development | Fly Managed Postgres for simpler colocation; compare recovery, connections and price |
 | ORM | Drizzle | Explicit SQL, transactions and small runtime | Prisma if its generated tooling materially improves delivery after a spike |
-| Auth | Better Auth candidate, self-hosted | No per-MAU vendor dependency and database sessions | Auth.js or a managed provider if the security and tenancy proof reveals gaps |
+| Auth | Better Auth `1.7.29`, self-hosted, verified in a local proof | Database-backed sessions, UUID support, no per-MAU vendor dependency | Auth.js or a managed provider if production security review reveals gaps |
 | Validation | Zod at external boundaries | Runtime validation with TypeScript inference | Another schema library only for a demonstrated need |
 | Hosting | Docker on Fly.io candidate | Small always-on app, controlled Node runtime, no serverless worker mismatch | Render/Railway for simpler operations; a VPS only when its admin burden is justified |
 | UI | CSS tokens and reusable primitives, with Manrope self-hosted by Next | Exact brand control without a large component dependency | Radix/Base UI primitives for complex accessible overlays |
 | AI | Unselected provider behind an adapter | Provider quality, privacy and price need a local golden-set benchmark | DeepSeek and Kimi are candidates, not approved vendors |
 | Jobs | PostgreSQL outbox/jobs initially | Fewer services and transactional enqueueing | Add a queue only after measured contention or throughput limits |
 
-Next.js, Drizzle and Better Auth are not irreversible decisions. The current uncommitted scaffold uses Next.js and Drizzle; Better Auth has not been integrated.
+Next.js, Drizzle and Better Auth are not irreversible decisions. The current scaffold uses all three in a local authentication/tenant-isolation proof; production proxy, email and session controls still require review.
 
 ## 8. Proposed data model and relationships
 
@@ -97,7 +97,7 @@ Every tenant-owned row carries `business_id`; global identity rows do not. All l
 - Integrations: `integration_connections`, `normalized_messages`, `webhook_events`, encrypted token metadata.
 - Reliability: `audit_events`, `idempotency_keys`, `outbox_events`.
 
-Current schema only contains `users`, `businesses` and `memberships`. RLS policies and cross-tenant tests are not implemented yet. Authentication table compatibility must be settled before expanding this schema.
+The local schema now contains `users`, `businesses`, `memberships`, `sessions`, `accounts` and `verifications`. RLS policies and cross-tenant tests are implemented for businesses/memberships. Tenant CRUD, role permissions and production deployment controls remain pending.
 
 ## 9. Financial calculation strategy
 

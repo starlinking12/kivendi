@@ -16,9 +16,10 @@ Kivendi is a multi-tenant business management SaaS for Nigerian merchants. Build
 
 ## Structure
 
-- `apps/web`: Next.js web app and route handlers. Read `apps/web/AGENTS.md` and relevant installed Next.js docs before changing this area.
+- `apps/web`: Next.js web app, Better Auth routes, sign-up/login/dashboard UI and route handlers. Read `apps/web/AGENTS.md` and relevant installed Next.js docs before changing this area.
 - `packages/core`: deterministic domain primitives and unit tests.
-- `packages/db`: Drizzle schema, lazy server-only connection and generated migrations.
+- `packages/db`: Drizzle schema, auth tables, lazy server-only connection, migrations and tenant-isolation tests.
+- `scripts`: environment/setup helpers.
 - `docs`: proposed architecture, phase status and decision records.
 
 ## Commands
@@ -36,4 +37,4 @@ Run tests after changes. A generated migration is not an applied migration; repo
 
 ## Current boundary
 
-Authentication, RLS, business CRUD, order approval, payment recording, AI providers and messaging integrations are not implemented. The root page is an honest design-system/foundation preview.
+Local authentication and RLS isolation are implemented and tested. Email verification/reset, production proxy/shared rate limiting, team roles, tenant CRUD, business records, order approval, payment recording, AI providers and messaging integrations are not implemented. Do not treat the local proof as production-ready.

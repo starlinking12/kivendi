@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: kivendi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local PostgreSQL admin password}
+      KIVENDI_APP_PASSWORD: ${KIVENDI_APP_PASSWORD:?Set a local application password}
+      KIVENDI_MIGRATOR_PASSWORD: ${KIVENDI_MIGRATOR_PASSWORD:?Set a local migration password}
+    ports:
+      - "127.0.0.1:${KIVENDI_DB_PORT:-5433}:5432"
+    volumes:
+      - kivendi_pgdata:/var/lib/postgresql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kivendi"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  kivendi_pgdata:

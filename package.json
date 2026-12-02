@@ -3,12 +3,13 @@
   "private": true,
   "packageManager": "pnpm@12.15.0",
   "scripts": {
-    "dev": "pnpm --filter @kivendi/web dev",
-    "build": "pnpm -r --if-present build",
-    "test": "pnpm -r --if-present test",
+    "dev": "sh scripts/with-env.sh pnpm --filter @kivendi/web dev",
+    "build": "sh scripts/with-env.sh pnpm -r --if-present build",
+    "test": "sh scripts/with-env.sh env NODE_ENV=production pnpm -r --if-present test",
     "lint": "pnpm --filter @kivendi/web lint",
     "typecheck": "pnpm -r --if-present typecheck",
-    "db:generate": "pnpm --filter @kivendi/db generate"
+    "db:generate": "pnpm --filter @kivendi/db generate",
+    "db:migrate": "sh scripts/with-env.sh pnpm --filter @kivendi/db migrate"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

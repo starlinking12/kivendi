@@ -2,8 +2,9 @@
   "name": "@kivendi/web",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3100",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -11,16 +12,20 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "1.7.29",
     "@kivendi/core": "workspace:*",
     "@kivendi/db": "workspace:*",
+    "better-auth": "1.7.29",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.6"
+    "eslint-config-next": "16.4.6",
+    "postgres": "3.4.7"
   }
 }
